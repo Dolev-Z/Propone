@@ -25,9 +25,9 @@
 <label>מטרת הרכישה<select name="purpose" required><option value="">בחרו מטרה</option><option>מגורים</option><option>השקעה</option><option>עדיין לא החלטתי</option></select></label>
 <label>אזור רצוי (לא חובה)<input name="area" type="text" maxlength="80" autocomplete="off" placeholder="עיר או אזור"></label>
 <label>מחיר הנכס (₪)<input name="price" type="number" min="1" max="100000000" step="1" required inputmode="numeric"></label>
-<label>הון עצמי זמין (₪)<input name="equity" type="number" min="0" max="100000000" step="1" required inputmode="numeric"></label>
+<label>הון עצמי זמין (₪)<input name="equity" type="number" min="0" max="100000000" step="1" required inputmode="numeric"><small>הכסף שעומד לרשותכם לעסקה, לפני הפחתת העלויות הנלוות והרזרבה.</small></label>
 <label>עלויות נלוות משוערות (₪)<input name="costs" type="number" min="0" max="100000000" step="1" required inputmode="numeric"><small>סכום שתזינו לפי הערכתכם, לא אומדן מס אוטומטי.</small></label>
-<label>רזרבה שתישאר בצד (₪)<input name="reserve" type="number" min="0" max="100000000" step="1" required inputmode="numeric"></label>
+<label>רזרבה שתישאר בצד (₪)<input name="reserve" type="number" min="0" max="100000000" step="1" required inputmode="numeric"><small>סכום מתוך ההון העצמי שיישאר בצד ולא ישמש לרכישה.</small></label>
 </div></fieldset>
 <fieldset><legend>יכולת חודשית</legend><div class="fields">
 <label>הכנסה חודשית נטו (₪)<input name="income" type="number" min="0" max="10000000" step="1" required inputmode="numeric"></label>
@@ -35,8 +35,8 @@
 </div></fieldset>
 <fieldset><legend>תרחישי מימון משוערים</legend><div class="fields">
 <label>תקופת הלוואה (שנים)<input name="years" type="number" min="1" max="40" step="1" required inputmode="numeric"></label>
-<label>ריבית שנתית בתרחיש א׳ (%)<input name="rate" type="number" min="0" max="20" step="0.01" required inputmode="decimal"></label>
-<label>ריבית שנתית בתרחיש ב׳ (%)<input name="stress" type="number" min="0" max="20" step="0.01" required inputmode="decimal"><small>הזינו ריבית חלופית לבחינת רגישות.</small></label>
+<label>ריבית שנתית בתרחיש א׳ (%)<input name="rate" type="number" min="0" max="20" step="0.01" required inputmode="decimal"><small>הריבית השנתית המשוערת של ההלוואה, באחוזים. הזינו את ההערכה שתרצו לבדוק.</small></label>
+<label>ריבית שנתית בתרחיש ב׳ (%)<input name="stress" type="number" min="0" max="20" step="0.01" required inputmode="decimal"><small>ריבית שנתית חלופית, כדי לראות כיצד שינוי בריבית משפיע על ההחזר החודשי.</small></label>
 </div></fieldset>
 <div id="error" role="alert" class="error" hidden></div>
 <div class="actions"><button type="submit">חשב</button><button type="reset" class="secondary">נקה נתונים</button></div>
