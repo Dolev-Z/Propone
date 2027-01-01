@@ -21,3 +21,8 @@ test('upfront cost shortfall shown separately',()=>{const r=calculate({...base,e
 test('deficit is not clamped away',()=>{const r=calculate({...base,income:4000,expenses:6000});assert.equal(r.capacity,-2000);assert.ok(r.a.left<0)});
 test('invalid or missing numeric inputs rejected',()=>{for(const change of [{price:-1},{rate:21},{years:0},{equity:''},{expenses:Infinity},{years:2.5},{reserve:null}])assert.throws(()=>calculate({...base,...change}));});
 test('rates restricted to two decimal places, consistent with form',()=>{assert.throws(()=>calculate({...base,rate:4.001}));assert.doesNotThrow(()=>calculate({...base,rate:4.01}));});
+
+test('financing share and missing equity against the cap',()=>{const r=calculate({...base,price:2000000,equity:100000},0.5);assert.equal(r.ltv,0.975);assert.equal(r.missingEquity,950000);});
+test('financing exactly at the cap is allowed',()=>assert.equal(calculate(base,0.75).missingEquity,0));
+test('one shekel above the cap is flagged',()=>assert.equal(calculate({...base,equity:299999},0.75).missingEquity,1));
+test('loan period limited to 30 years',()=>{assert.throws(()=>calculate({...base,years:31}));assert.doesNotThrow(()=>calculate({...base,years:30}));});
